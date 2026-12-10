@@ -32,7 +32,7 @@ function Bench() {
 function Pegboard() {
   const tools = [[-0.9, 0.5, 0.05, 0.5], [-0.5, 0.4, 0.12, 0.35], [0, 0.55, 0.06, 0.4], [0.5, 0.35, 0.18, 0.3], [0.9, 0.5, 0.05, 0.55]]
   return (
-    <group position={[-3.97, 1.25, -2.15]} rotation-y={Math.PI / 2} scale={[0.66, 1, 1]}>
+    <group position={[-3.97, 1.25, 2.7]} rotation-y={Math.PI / 2} scale={[0.66, 1, 1]}>
       <mesh receiveShadow><boxGeometry args={[2.4, 1.3, 0.04]} /><meshStandardMaterial color="#d9d2bd" roughness={0.9} /></mesh>
       {tools.map(([x, y, w, h], i) => (
         <mesh key={i} castShadow position={[x, y - 0.3, 0.06]}><boxGeometry args={[w, h, 0.03]} /><meshStandardMaterial color={i % 2 ? '#0f6b46' : '#8a8f88'} metalness={0.6} roughness={0.4} /></mesh>
