@@ -513,7 +513,16 @@ projects.push({
 // VEX gearbox work in Engineering 2, modelled in Onshape with VEX library parts. No screenshots added yet.
 projects.push(
   {
-    id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: null,
+    id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: '/projects/winch.jpg',
+    galleryTitle: 'Build photos',
+    gallery: [
+      ['/projects/winch/winch-01.jpg', 'Angled view: the motor, the gear train between the plates and the winch spool with its string', 'photo'],
+      ['/projects/winch/winch-02.jpg', 'Side view from the spool end, with the motor behind the mounting plate', 'photo'],
+      ['/projects/winch/winch-03.jpg', 'From above: the motor shaft, the gear train and the spool', 'photo'],
+      ['/projects/winch/winch-04.jpg', 'Low view of the mounting plate and the motor', 'photo'],
+      ['/projects/winch/winch-05.jpg', 'Angled view of the gear train and the spool', 'photo'],
+      ['/projects/winch/winch-06.jpg', 'From the motor end, looking down the gear train to the spool', 'photo'],
+    ],
     tags: ['VEX', 'Onshape', 'Gear ratios', 'Winch'],
     text: 'A two-stage VEX winch gearbox modelled in Onshape from official VEX library parts. Two 12-tooth to 36-tooth stages give a 9:1 reduction to the spool shaft, with a VEX 393 motor mounted on the steel plate.',
     processTitle: 'How I built it', processNote: 'my CAD notes',
