@@ -45,6 +45,14 @@ export default function CameraRig({ view, focus, tool }) {
     } else {
       const v = VIEWS[view]
       camT.current.set(...v.cam); target.current.set(...v.look)
+      if (view === 'overview' && state.camera.aspect >= 1) { // pull back far enough that the last frame on each side wall is on screen
+        const tanH = Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect
+        camT.current.z = Math.min(9, Math.max(v.cam[2], 2.75 + 3.95 / tanH))
+      }
+      if (view === 'gallery') { // fit all five back-wall frames and their labels
+        const tanH = Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect
+        camT.current.z = Math.min(5, Math.max(v.cam[2], -2.93 + 4.0 / tanH))
+      }
       if (view === 'bench') { // keep the whole bench in frame on narrow screens
         const fit = 2.7 / (Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect)
         camT.current.z = v.look[2] + Math.max(3.6, fit)

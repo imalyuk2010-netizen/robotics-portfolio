@@ -9,7 +9,7 @@ header { display: flex; justify-content: space-between; align-items: center; fon
 header .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; }
 header i { color: var(--accent); font-style: normal; margin-left: 2px; }
 header a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
-.hint { position: fixed; left: 0; right: 0; bottom: 84px; text-align: center; font-size: 12px; color: var(--ink); letter-spacing: .06em; pointer-events: none; }
+.hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 6px 14px; text-align: center; font-size: 12px; color: var(--ink); letter-spacing: .06em; pointer-events: none; background: #081f15d9; backdrop-filter: blur(8px); border: 1px solid #ffffff18; border-radius: 999px; }
 .hint span, .hint { text-shadow: 0 1px 8px #06140f, 0 0 2px #06140f; }
 nav { align-self: center; display: flex; gap: 4px; padding: 4px; background: #081f15ec; backdrop-filter: blur(10px); border: 1px solid #ffffff18; border-radius: 999px; }
 button { font: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: none; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }

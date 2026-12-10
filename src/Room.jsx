@@ -24,7 +24,7 @@ function Bench() {
         <mesh key={`${x}${z}`} castShadow position={[x, 0.45, z]}><boxGeometry args={[0.06, 0.9, 0.06]} /><meshStandardMaterial color="#0e0f11" metalness={0.6} roughness={0.4} /></mesh>
       )))}
       <mesh position={[0, 0.3, 0]}><boxGeometry args={[4.6, 0.04, 0.8]} /><meshStandardMaterial color="#0e3b2b" /></mesh>
-      <Robot position={[0.15, 0.935, -0.1]} />
+      <Robot position={[0.15, 0.935, -0.1]} scale={0.72} />
     </group>
   )
 }
