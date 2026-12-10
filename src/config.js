@@ -492,6 +492,57 @@ projects.push(
   },
 )
 
+// Mini bot (Robotics 1 team project). Written from my weekly reports and what I told Claude about the build; no photos added yet.
+projects.push({
+  id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: null,
+  tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
+  text: 'Our class mini bot is a team build: Jack writes the code, Alexa assembles the gearboxes, and I manufacture the outer frame. Most of my work has been making the CAD fit the real parts, using laser-cut walls, printed shafts and spacers, and printed brackets.',
+  process: [
+    ['My role', 'There are three of us on the mini bot. Jack does the coding, Alexa assembles the gearboxes, and I manufacture the outer frame and the parts that go on it. I started by laser cutting the outer frame walls from the Onshape models.'],
+    ['Shafts and spacers', 'I first printed one side of the shafts and spacers to see how they would work, then printed the other side. Alexa told me our kit was missing two 0.5 inch spacers she needed for the gearboxes, so I printed those too. The new shafts and spacers fit with the panhead screws and wheels.'],
+    ['Problem: the hub would not mount', 'Because of flaws in the CAD model, only last year\'s older power distribution hub fit on the printed body. The holes in the skeleton were the only mounting points, and they did not go all the way through, so I could not put a nut on the other side. I tapped each hole for the hub instead.'],
+    ['Problem: the breaker', 'The spacing between the breaker and the power distribution hub also only matched the older parts, so the breaker did not fit next to the hub. I designed a bracket that moves the breaker to the front of the robot and made new supports so it is not left floating. The CAD also had no Arduino mount at all, so there was no place to put the controller.'],
+    ['Extending the frame', 'I could barely reach the cables under the skeleton, so I laser cut longer side walls and a new bottom panel. I extended only the front, 1.35 in past the bearing holes, to make room for the Arduino and the SparkMax mounts. The SparkMax mounts are three laser-cut holes that match the controller\'s bolt pattern, which I drew by extending my Illustrator drawing. I also moved the bellypan holes to line up with the holes in the side walls.'],
+    ['The breaker, again', 'The printed breaker mount was spaced too far back and did not fit. When I visualized a new mount, the cable from the hub would have bulged out, so I zip-tied the breaker slightly to the side instead. That leaves room for the cable and lets me test the routing before I print anything else.'],
+    ['Bearings falling out', 'The front axle bearings kept falling out when I spun the wheels with the bearings, shafts and chain attached. I fixed it by adding bearing strap holes to the extended frame and designing bearing mounts from the Onshape bearing model, using the same approach as my chain drive project.'],
+    ['CAD redesign (v2)', 'To fix the cramped wiring and the missing mounts in the original CAD, I also drew up a "MINIBOT v2" in Onshape. It keeps the drivetrain footprint and axle positions the same so the gearboxes, hex shafts, chains and wheels can be reused. It adds an electronics deck on printed risers, bearing retainer rings, SparkMax cradles, an Arduino tray and an adapter plate for the breaker. This is CAD only so far.'],
+    ['Lessons', 'Check that an assembly works with the specific generation of parts I actually have, because different generations of one part can be incompatible, and an adapter can bridge the gap. Also be open to a new design instead of forcing one design to fit several parts. Testing is still waiting on assembly.'],
+  ],
+})
+
+// VEX gearbox work in Engineering 2, modelled in Onshape with VEX library parts. No screenshots added yet.
+projects.push(
+  {
+    id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: null,
+    tags: ['VEX', 'Onshape', 'Gear ratios', 'Winch'],
+    text: 'A two-stage VEX winch gearbox modelled in Onshape from official VEX library parts. Two 12-tooth to 36-tooth stages give a 9:1 reduction to the spool shaft, with a VEX 393 motor mounted on the steel plate.',
+    processTitle: 'How I built it', processNote: 'my CAD notes',
+    process: [
+      ['Ratio', 'Two stages of a 12 tooth gear driving a 36 tooth gear, each 3:1, so the overall reduction from motor to spool is 9:1.'],
+      ['Official parts', 'The base is a 1x5x1 aluminum C-channel with a U-channel across it, and the moving parts are the 12T (276-2169-001) and 36T (276-2169-002) gears, square shafts and 15 shaft collars (276-2010), all imported live from the VEX library in Onshape.'],
+      ['Motor', 'My motor is the VEX 2-Wire Motor 393 (276-2177). I used the official VEX STEP file, removed the lead wires and the internal motor body that poked through the case, and bolted it to the steel plate with its output facing the gearbox.'],
+      ['Parts I modelled myself', 'The U-bracket from the Winch and Pulley kit (276-1546) and the winch drum, built from measurements of my own part, because they are not in the library. Library parts do not include worm gears either, so the worm spacers are my own too.'],
+      ['Assembly', 'The frame is fixed, each of the three shafts has a revolute mate, and two gear relations at 12/36 link motor to middle shaft and middle shaft to spool. Meshing gears turn opposite ways, and I can drag the motor shaft or animate Revolute 1 to see it run.'],
+      ['Meshing check', 'I had Onshape check the gear pairs for overlap and rotated the 36T gears 8.15° to the best fit. A few tooth faces still touch, since the library gears have no gap between meshing teeth.'],
+      ['Limits', 'Sizes are estimated from photos of my build, and I have not watched the animation run all the way through.'],
+    ],
+  },
+  {
+    id: 'vex-launcher', plaque: 'VEX Launcher', room: 'eng2', wall: 'left', slot: 0, title: 'VEX Ball Launcher (two flywheels)', date: 'Dec', image: null,
+    tags: ['VEX', 'Onshape', 'Flywheels', 'Assembly'],
+    text: 'A ball launcher with two flywheels and the ball path between them, modelled in Onshape from my photos of the real build using the same VEX parts as my gearbox.',
+    processTitle: 'How I built it', processNote: 'my CAD notes',
+    process: [
+      ['Frame', 'Two 1x5x1 C-channels 11 in long as the decks, two 1x1 angles across the top, a 1x5x1 channel above the ball path and a 7.5 in ramp channel sloping down to the table.'],
+      ['Official VEX parts', 'Square shafts, shaft collars (276-2010) and the 12T, 60T and 84T gears (276-2169) from the VEX V5 library in Onshape, the same library I used for the gearbox.'],
+      ['Other library parts', 'The 4 in wheel, 3.25 in wheel, four 2 in standoffs and the bumper switch come from Team Automata\'s public VEX part library in Onshape.'],
+      ['Motors', 'Both 393 motors use VEX\'s own model and sit under the top deck with their outputs pointing up.'],
+      ['Drawn by me', 'The worm gear on the left shaft, used as a spacer like in the gearbox, because neither library has one.'],
+      ['Motion', 'The frame is fixed and each of the three shafts has a joint so it can spin. The assembly has no errors, but I have not spun it to watch the gears turn.'],
+    ],
+  },
+)
+
 export const roomProjects = (room) => projects.filter((p) => (p.room || 'robotics') === room)
 
 // Tools on the workbench. x/z are positions on the bench (x: -2.1…2.1 left→right, z: -0.3 back … 0.3 front).
