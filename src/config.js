@@ -556,7 +556,7 @@ projects.push(
       ['/projects/launcher/launcher-14.jpg', 'Front view with the ramp and the bumper switch', 'photo'],
     ],
     tags: ['VEX', 'Onshape', 'Flywheels', 'Assembly'],
-    text: 'A ball launcher with two flywheels and the ball path between them, modelled in Onshape from my photos of the real build using the same VEX parts as my gearbox.',
+    text: 'A ball launcher with two flywheels and the ball path between them, modelled in Onshape from my photos of the real build using the same VEX parts as my gearbox. This project helped me set my foundation for working with gears. On the right side of the launcher, I used a 36 and 84 tooth sprocket gear transition to switch the direction it rotates and the speed.',
     processTitle: 'How I built it', processNote: 'my CAD notes',
     process: [
       ['Frame', 'Two 1x5x1 C-channels 11 in long as the decks, two 1x1 angles across the top, a 1x5x1 channel above the ball path and a 7.5 in ramp channel sloping down to the table.'],
