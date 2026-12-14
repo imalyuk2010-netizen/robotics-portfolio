@@ -510,12 +510,16 @@ projects.push({
   ],
 })
 
-// VEX gearbox work in Engineering 2, modelled in Onshape with VEX library parts. No screenshots added yet.
+// VEX gearbox work in Engineering 2, modelled in Onshape with VEX library parts.
 projects.push(
   {
     id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: '/projects/winch.jpg',
-    galleryTitle: 'Build photos',
+    galleryTitle: 'CAD & build photos',
     gallery: [
+      ['/projects/winch/winch-cad-01.jpg', 'CAD, isometric view: the 393 motor, the two-stage gear train and the winch spool on the C-channel base', 'photo'],
+      ['/projects/winch/winch-cad-02.jpg', 'CAD, top view: the three shafts, with the 12T gears driving the 36T gears in two stages', 'photo'],
+      ['/projects/winch/winch-cad-03.jpg', 'CAD, front view: spool, both 36T gears and the motor in line along the frame', 'photo'],
+      ['/projects/winch/winch-cad-04.jpg', 'CAD, end view: the motor, middle and spool shafts with the 36T gears meshing', 'photo'],
       ['/projects/winch/winch-01.jpg', 'Angled view: the motor, the gear train between the plates and the winch spool with its string', 'photo'],
       ['/projects/winch/winch-02.jpg', 'Side view from the spool end, with the motor behind the mounting plate', 'photo'],
       ['/projects/winch/winch-03.jpg', 'From above: the motor shaft, the gear train and the spool', 'photo'],
@@ -538,8 +542,12 @@ projects.push(
   },
   {
     id: 'vex-launcher', plaque: 'VEX Launcher', room: 'eng2', wall: 'left', slot: 0, title: 'VEX Ball Launcher (two flywheels)', date: 'Dec', image: '/projects/launcher.jpg',
-    galleryTitle: 'Build photos',
+    galleryTitle: 'CAD & build photos',
     gallery: [
+      ['/projects/launcher/launcher-cad-01.jpg', 'CAD, isometric view: both flywheels between the decks, the large gears and the ramp', 'photo'],
+      ['/projects/launcher/launcher-cad-02.jpg', 'CAD, front view: the two motors under the middle deck driving the large gears up to both flywheels', 'photo'],
+      ['/projects/launcher/launcher-cad-03.jpg', 'CAD, top view: the three shafts in a line, with the ramp channels leading in', 'photo'],
+      ['/projects/launcher/launcher-cad-04.jpg', 'CAD, right side view: the right flywheel, its gear and motor, and the angled ramp', 'photo'],
       ['/projects/launcher/launcher-01.jpg', 'Angled view: both flywheels, the gears and the ramp', 'photo'],
       ['/projects/launcher/launcher-02.jpg', 'From above: both motors, the gear trains and the switch upright', 'photo'],
       ['/projects/launcher/launcher-03.jpg', 'Angled view from above of the switch upright and both wheel shafts', 'photo'],
