@@ -492,9 +492,14 @@ projects.push(
   },
 )
 
-// Mini bot (Robotics 1 team project). Written from my weekly reports and what I told Claude about the build; no photos added yet.
+// Mini bot (Robotics 1 team project). Written from my weekly reports and what I told Claude about the build.
 projects.push({
-  id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: null,
+  id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg',
+  galleryTitle: 'Build photos',
+  gallery: [
+    ['/projects/minibot/minibot-01.jpg', 'The mini bot put together: laser-cut frame, chain-driven traction and omni wheels, and the electronics at the back', 'photo'],
+    ['/projects/minibot/minibot-02.jpg', 'From above: the REV Power Distribution Hub over the gearboxes, with the 120A breaker beside it', 'photo'],
+  ],
   tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
   text: 'Our class mini bot is a team build: Jack writes the code, Alexa assembles the gearboxes, and I manufacture the outer frame. Most of my work has been making the CAD fit the real parts, using laser-cut walls, printed shafts and spacers, and printed brackets.',
   process: [
