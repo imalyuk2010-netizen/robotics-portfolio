@@ -5,7 +5,8 @@ import Room from './Room'
 import Eng2Room from './Eng2Room'
 import CameraRig from './CameraRig'
 import UI from './UI'
-import { roomProjects, tools } from './config'
+import WhatsNew from './WhatsNew'
+import { projects, roomProjects, tools } from './config'
 
 // Mounts only once everything in the same Suspense boundary (rooms, 3D text) has finished loading.
 function SceneReady({ onReady }) {
@@ -43,6 +44,13 @@ export default function App() {
     setTimeout(() => setFading(false), 750)
   }
   const open = tool || focus
+  // jump straight to a project, switching rooms first if it lives in the other one
+  const openProject = (id) => {
+    const r = projects.find((p) => p.id === id)?.room || 'robotics'
+    if (r === room) return select(id)
+    switchRoom(r)
+    setTimeout(() => select(id), 500)
+  }
 
   useEffect(() => {
     const k = (e) => {
@@ -73,6 +81,7 @@ export default function App() {
       </Canvas>
       <Loading progress={progress} ready={ready} />
       <div className={`fade ${fading ? 'on' : ''}`} aria-hidden="true" />
+      <WhatsNew ready={ready} onOpen={openProject} />
       <UI view={view} focus={focus} tool={tool} room={room} switchRoom={switchRoom} goto={goto} close={close} step={step} />
     </>
   )
