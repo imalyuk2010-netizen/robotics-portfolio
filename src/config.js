@@ -560,7 +560,7 @@ projects.push(
       ['/projects/launcher/launcher-05.jpg', 'End view: the stacked wheels above the large gear, with the motor below', 'photo'],
       ['/projects/launcher/launcher-06.jpg', 'Side view: the stacked wheels, the large gear and the motor', 'photo'],
       ['/projects/launcher/launcher-07.jpg', 'End view of the large gear above the motor', 'photo'],
-      ['/projects/launcher/launcher-08.jpg', 'Close-up of the gear train: worm, small gear and large gear', 'photo'],
+      ['/projects/launcher/launcher-08.jpg', 'Close-up of the gear train: small gear and large gear, with a worm gear used as a spacer', 'photo'],
       ['/projects/launcher/launcher-09.jpg', 'End view: the wide wheel above the large gear and the motor', 'photo'],
       ['/projects/launcher/launcher-10.jpg', 'Both decks with both motors underneath', 'photo'],
       ['/projects/launcher/launcher-11.jpg', 'Low view of a motor under the gear deck', 'photo'],
