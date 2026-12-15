@@ -521,8 +521,10 @@ projects.push({
 projects.push(
   {
     id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: '/projects/winch.jpg',
-    galleryTitle: 'CAD & build photos',
+    galleryTitle: 'Sketches, CAD & build photos',
     gallery: [
+      ['/projects/winch/winch-sketch-01.jpg', 'Concept sketch: the gear train inside the gearbox frame, with the spool outside the plate lifting the weight', 'photo'],
+      ['/projects/winch/winch-sketch-02.jpg', 'Concept sketch: a small gear driving the larger gears down to the output shaft, with the weight hanging from the string', 'photo'],
       ['/projects/winch/winch-cad-01.jpg', 'CAD, isometric view: the 393 motor, the two-stage gear train and the winch spool on the C-channel base', 'photo'],
       ['/projects/winch/winch-cad-02.jpg', 'CAD, top view: the three shafts, with the 12T gears driving the 36T gears in two stages', 'photo'],
       ['/projects/winch/winch-cad-03.jpg', 'CAD, front view: spool, both 36T gears and the motor in line along the frame', 'photo'],
