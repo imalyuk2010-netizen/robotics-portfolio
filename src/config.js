@@ -550,7 +550,7 @@ projects.push(
     galleryTitle: 'CAD & build photos',
     gallery: [
       ['/projects/launcher/launcher-cad-01.jpg', 'CAD, isometric view: both flywheels between the decks, the large gears and the ramp', 'photo'],
-      ['/projects/launcher/launcher-cad-02.jpg', 'CAD, front view: the two motors under the middle deck. One drives the stacked wheels through the gear train; the other turns the wide wheel on its own shaft, where the large gear is left over from a prototype', 'photo'],
+      ['/projects/launcher/launcher-cad-02.jpg', 'CAD, front view: the two motors under the middle deck. One drives the stacked wheels through the gear train (an 84-tooth gear on the motor shaft to a 36-tooth gear on the wheel shaft); the other turns the wide wheel on its own shaft, where the large gear is left over from a prototype', 'photo'],
       ['/projects/launcher/launcher-cad-03.jpg', 'CAD, top view: the three shafts in a line, with the ramp channels leading in', 'photo'],
       ['/projects/launcher/launcher-cad-04.jpg', 'CAD, right side view: the right flywheel, the unused large gear on its shaft, its motor, and the angled ramp', 'photo'],
       ['/projects/launcher/launcher-01.jpg', 'Angled view: both flywheels, the gears and the ramp', 'photo'],
@@ -560,7 +560,7 @@ projects.push(
       ['/projects/launcher/launcher-05.jpg', 'End view: the stacked wheels above the large gear, with the motor below', 'photo'],
       ['/projects/launcher/launcher-06.jpg', 'Side view: the stacked wheels, the large gear and the motor', 'photo'],
       ['/projects/launcher/launcher-07.jpg', 'End view of the large gear above the motor', 'photo'],
-      ['/projects/launcher/launcher-08.jpg', 'Close-up of the gear train: small gear and large gear, with a worm gear used as a spacer', 'photo'],
+      ['/projects/launcher/launcher-08.jpg', 'Close-up of the gear train: the 84-tooth gear on the motor shaft driving the 36-tooth gear on the wheel shaft, with a worm gear used as a spacer', 'photo'],
       ['/projects/launcher/launcher-09.jpg', 'End view: the wide wheel above the large gear and the motor. The gear is left over from a prototype, when I planned a gearbox on this side, and does not drive anything', 'photo'],
       ['/projects/launcher/launcher-10.jpg', 'Both decks with both motors underneath', 'photo'],
       ['/projects/launcher/launcher-11.jpg', 'Low view of a motor under the gear deck', 'photo'],
