@@ -573,9 +573,9 @@ projects.push(
     processTitle: 'How I built it', processNote: 'my CAD notes',
     process: [
       ['Frame', 'Two 1x5x1 C-channels 11 in long as the decks, two 1x1 angles across the top, a 1x5x1 channel above the ball path and a 7.5 in ramp channel sloping down to the table.'],
-      ['Official VEX parts', 'Square shafts, shaft collars (276-2010) and the 12T, 60T and 84T gears (276-2169) from the VEX V5 library in Onshape, the same library I used for the gearbox.'],
-      ['Other library parts', 'The 4 in wheel, 3.25 in wheel, four 2 in standoffs and the bumper switch come from Team Automata\'s public VEX part library in Onshape.'],
-      ['Motors', 'Both 393 motors use VEX\'s own model and sit under the top deck with their outputs pointing up.'],
+      ['Official VEX parts', 'Square shafts, shaft collars (276-2010) and the 36T (276-2169-002) and 84T (276-2169-004) gears from the VEX V5 library in Onshape, the same library I used for the gearbox.'],
+      ['Other library parts', 'The 4 in wheel, four 2 in standoffs and the bumper switch come from Team Automata\'s public VEX part library in Onshape, and the two 2.75 in wheels from a public VEX 2.75 wheel model.'],
+      ['Motors', 'Both motors are VEX 2-Wire Motor 269s, built from VEX\'s own MOTOR 269 part files, and sit under the top deck with their outputs pointing up.'],
       ['Drawn by me', 'The worm gear on the left shaft, used as a spacer like in the gearbox, because neither library has one.'],
       ['Motion', 'The frame is fixed and each of the three shafts has a joint so it can spin. The assembly has no errors, but I have not spun it to watch the gears turn.'],
     ],
