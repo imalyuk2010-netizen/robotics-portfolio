@@ -497,7 +497,7 @@ projects.push({
   id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg',
   galleryTitle: 'Build photos',
   gallery: [
-    ['/projects/minibot/minibot-01.jpg', 'The mini bot put together: laser-cut frame, chain-driven traction and omni wheels, and the electronics at the back', 'photo'],
+    ['/projects/minibot/minibot-01.jpg', 'The mini bot put together: laser-cut frame, chain-driven traction and omni wheels, with the gearboxes at the back and the SparkMax controllers and Arduino at the front', 'photo'],
     ['/projects/minibot/minibot-02.jpg', 'From above: the REV Power Distribution Hub over the gearboxes, with the 120A breaker beside it', 'photo'],
   ],
   tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
