@@ -497,8 +497,10 @@ projects.push({
   id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg',
   galleryTitle: 'Build photos',
   gallery: [
-    ['/projects/minibot/minibot-01.jpg', 'The mini bot put together: laser-cut frame, chain-driven traction and omni wheels, with the gearboxes at the back and the SparkMax controllers and Arduino at the front', 'photo'],
-    ['/projects/minibot/minibot-02.jpg', 'From above: the REV Power Distribution Hub over the gearboxes, with the 120A breaker beside it', 'photo'],
+    ['/projects/minibot/minibot-01.jpg', 'Powered on: the hub\'s voltage display is lit, the wheels are spinning, and the SparkMax controllers and Arduino sit at the front', 'photo'],
+    ['/projects/minibot/minibot-02.jpg', 'Side view: the REV Power Distribution Hub and 120A breaker on top, the gearboxes at the back, and chain linking the traction and omni wheels', 'photo'],
+    ['/projects/minibot/minibot-03.jpg', 'Top-down: the Arduino and SparkMax controllers at the front (top of the photo), the hub over the gearboxes at the back', 'photo'],
+    ['/projects/minibot/minibot-04.jpg', 'From the front corner: the laser-cut frame, the Arduino and wiring up front, and the hub and gearboxes behind them', 'photo'],
   ],
   tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
   text: 'Our class mini bot is a team build: Jack writes the code, Alexa assembles the gearboxes, and I manufacture the outer frame. Most of my work has been making the CAD fit the real parts, using laser-cut walls, printed shafts and spacers, and printed brackets.',
