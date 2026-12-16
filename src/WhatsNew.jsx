@@ -5,19 +5,19 @@ import { projects, rooms } from './config'
 const NEW = [['minibot', 'Mini Bot'], ['vex-gearbox', 'Winch Gearbox'], ['vex-launcher', 'Sniper']]
 
 
-export default function WhatsNew({ ready, onOpen }) {
+export default function WhatsNew({ ready, hidden, onOpen }) {
   const [show, setShow] = useState(false)
   useEffect(() => {
     if (!ready) return
     const t = setTimeout(() => setShow(true), 900) // after the loading screen fades out
     return () => clearTimeout(t)
   }, [ready])
-  if (!show) return null
+  if (!show || hidden) return null // tucked away while a project is open, back when it closes
 
   const items = NEW.map(([id, label]) => ({ ...projects.find((p) => p.id === id), label })).filter((p) => p.id)
   const roomName = (id) => rooms.find((r) => r.id === (id || 'robotics'))?.name
   const dismiss = () => setShow(false)
-  const go = (id) => { dismiss(); onOpen(id) }
+  const go = (id) => onOpen(id)
 
   return (
     <div className="whatsnew" role="dialog" aria-labelledby="wn-title">

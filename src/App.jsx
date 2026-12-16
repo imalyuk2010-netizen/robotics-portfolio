@@ -81,7 +81,7 @@ export default function App() {
       </Canvas>
       <Loading progress={progress} ready={ready} />
       <div className={`fade ${fading ? 'on' : ''}`} aria-hidden="true" />
-      <WhatsNew ready={ready} onOpen={openProject} />
+      <WhatsNew ready={ready} hidden={!!open || fading} onOpen={openProject} />
       <UI view={view} focus={focus} tool={tool} room={room} switchRoom={switchRoom} goto={goto} close={close} step={step} />
     </>
   )
