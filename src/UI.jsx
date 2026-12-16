@@ -22,7 +22,7 @@ export default function UI({ view, focus, tool, room, switchRoom, goto, close, s
 
       {p ? (
         <aside className="panel" key={p.id}>
-          <span className="idx">{tool ? 'TOOL' : 'PROJECT'} 0{i + 1} / 0{list.length}{p.date ? ` — ${p.date}` : ''}</span>
+          <span className="idx">{tool ? 'TOOL' : 'PROJECT'}{p.date ? ` — ${p.date}` : ''}</span>
           <h2>{(p.title || p.name).trim()}</h2>
           <p>{p.text}</p>
           <ul>{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -45,7 +45,7 @@ export default function UI({ view, focus, tool, room, switchRoom, goto, close, s
               <ol>
                 {p.process.map(([label, quote], n) => (
                   <li key={n}>
-                    <span className="step"><b>{String(n + 1).padStart(2, '0')}</b>{label}</span>
+                    <span className="step">{label}</span>
                     <blockquote>{quote}</blockquote>
                   </li>
                 ))}

@@ -495,8 +495,18 @@ projects.push(
 // Mini bot (Robotics 1 team project). Written from my weekly reports and what I told Claude about the build.
 projects.push({
   id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg',
-  galleryTitle: 'Build photos',
+  galleryTitle: 'CAD & build photos',
   gallery: [
+    ['/projects/minibot/minibot-cad-01.jpg', 'CAD, isometric view: the drivetrain inside the laser-cut frame, with both gearboxes, the chains and the wheels', 'cad'],
+    ['/projects/minibot/minibot-cad-02.jpg', 'CAD from the opposite corner: the gearbox motors and the chain runs out to the wheels', 'cad'],
+    ['/projects/minibot/minibot-cad-03.jpg', 'CAD, top view: the frame layout, with the gearboxes at one end and the open bellypan', 'cad'],
+    ['/projects/minibot/minibot-cad-04.jpg', 'CAD: the REV Power Distribution Hub and the 120A breaker on their mount', 'cad'],
+    ['/projects/minibot/minibot-cad-05.jpg', 'CAD: the bearing cap I designed for the mini bot', 'cad'],
+    ['/projects/minibot/minibot-cad-06.jpg', 'CAD: a 1/2 in hex spacer (0.187 in), one of the spacers I 3D printed', 'cad'],
+    ['/projects/minibot/minibot-cad-07.jpg', 'CAD: a 1/2 in rounded hex shaft, 2.438 in long', 'cad'],
+    ['/projects/minibot/minibot-cad-08.jpg', 'CAD: a 1/2 in rounded hex shaft, 4.062 in long', 'cad'],
+    ['/projects/minibot/minibot-cad-09.jpg', 'CAD: the Arduino mount', 'cad'],
+    ['/projects/minibot/minibot-cad-10.jpg', 'CAD: the shaft guard', 'cad'],
     ['/projects/minibot/minibot-01.jpg', 'Powered on: the hub\'s voltage display is lit, the wheels are spinning, and the SparkMax controllers and Arduino sit at the front', 'photo'],
     ['/projects/minibot/minibot-02.jpg', 'Side view: the REV Power Distribution Hub and 120A breaker on top, the gearboxes at the back, and chain linking the traction and omni wheels', 'photo'],
     ['/projects/minibot/minibot-03.jpg', 'Top-down: the Arduino and SparkMax controllers at the front (top of the photo), the hub over the gearboxes at the back', 'photo'],
