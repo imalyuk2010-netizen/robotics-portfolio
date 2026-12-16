@@ -494,8 +494,8 @@ projects.push(
 
 // Mini bot (Robotics 1 team project). Written from my weekly reports and what I told Claude about the build.
 projects.push({
-  id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg',
-  galleryTitle: 'CAD & build photos',
+  id: 'minibot', plaque: 'Mini Bot', room: 'robotics', wall: 'left', slot: 0, title: 'Mini Bot: Frame, Mounts & Fixes', date: 'Nov – Dec', image: '/projects/minibot.jpg', video: '/projects/minibot-wall.mp4',
+  galleryTitle: 'CAD, build photos & test videos',
   gallery: [
     ['/projects/minibot/minibot-cad-01.jpg', 'CAD, isometric view: the drivetrain inside the laser-cut frame, with both gearboxes, the chains and the wheels', 'cad'],
     ['/projects/minibot/minibot-cad-02.jpg', 'CAD from the opposite corner: the gearbox motors and the chain runs out to the wheels', 'cad'],
@@ -511,6 +511,20 @@ projects.push({
     ['/projects/minibot/minibot-02.jpg', 'Side view: the REV Power Distribution Hub and 120A breaker on top, the gearboxes at the back, and chain linking the traction and omni wheels', 'photo'],
     ['/projects/minibot/minibot-03.jpg', 'Top-down: the Arduino and SparkMax controllers at the front (top of the photo), the hub over the gearboxes at the back', 'photo'],
     ['/projects/minibot/minibot-04.jpg', 'From the front corner: the laser-cut frame, the Arduino and wiring up front, and the hub and gearboxes behind them', 'photo'],
+    ['/projects/minibot/minibot-05.jpg', 'The laser-cut frame before the drivetrain went in: the walls, the bellypan and the bearing holes', 'photo'],
+    ['/projects/minibot/minibot-06.jpg', 'The laser-cut frame held on its side, showing the walls and mounting holes', 'photo'],
+    ['/projects/minibot/minibot-07.jpg', 'Alexa\'s two gearboxes assembled with their motors, before they went into the frame', 'photo'],
+    ['/projects/minibot/minibot-08.jpg', 'One assembled gearbox and motor on the bench', 'photo'],
+    ['/projects/minibot/minibot-09.jpg', 'Close-up of a gearbox and its NEO motor', 'photo'],
+    ['/projects/minibot/minibot-10.jpg', 'The chain and sprockets laid out next to a frame wall', 'photo'],
+    ['/projects/minibot/minibot-11.jpg', 'The power distribution hub on its orange printed mount inside the laser-cut frame', 'photo'],
+    ['/projects/minibot/minibot-12.jpg', 'From below: the hub on its printed mount between the red side walls', 'photo'],
+    ['/projects/minibot/minibot-13.jpg', 'From below: the orange printed plate under the frame', 'photo'],
+    ['/projects/minibot/minibot-code-01.jpg', 'Our Arduino code (Nov 8; Jack led the coding): it reads the right and left wheel signals from the receiver and turns each one into a forward, reverse or stop throttle value', 'photo'],
+    ['/projects/minibot/minibot-motor-test.mp4', 'Video, Nov 12: testing a gearbox and motor on the bench with the controller', 'video'],
+    ['/projects/minibot/minibot-joystick.mp4', 'Video: zeroing the controller joysticks', 'video'],
+    ['/projects/minibot/minibot-test-1215.mp4', 'Video, Dec 15: testing the assembled mini bot on the bench', 'video'],
+    ['/projects/minibot/minibot-drive.mp4', 'Video, Dec 15: the mini bot driving across the shop floor', 'video'],
   ],
   tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
   text: 'Our class mini bot is a team build: Jack writes the code, Alexa assembles the gearboxes, and I manufacture the outer frame. Most of my work has been making the CAD fit the real parts, using laser-cut walls, printed shafts and spacers, and printed brackets.',

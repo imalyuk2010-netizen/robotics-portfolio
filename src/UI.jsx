@@ -28,11 +28,13 @@ export default function UI({ view, focus, tool, room, switchRoom, goto, close, s
           <ul>{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           {p.gallery && (
             <section className="gallery" aria-label={p.galleryTitle || 'Sketches, CAD and notebook pages'}>
-              <h3>{p.galleryTitle || 'Sketches, CAD & notebook'} <small>click an image to open it full size</small></h3>
+              <h3>{p.galleryTitle || 'Sketches, CAD & notebook'} <small>click an image to open it full size{p.gallery.some((g) => g[2] === 'video') ? ' · press play on a video' : ''}</small></h3>
               <div>
                 {p.gallery.map(([src, cap, kind]) => (
                   <figure key={src} className={kind}>
-                    <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={cap} loading="lazy" /></a>
+                    {kind === 'video'
+                      ? <div className="vid"><video src={src} controls playsInline preload="metadata" aria-label={cap} /></div>
+                      : <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={cap} loading="lazy" /></a>}
                     <figcaption>{cap}</figcaption>
                   </figure>
                 ))}
