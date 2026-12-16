@@ -1,8 +1,11 @@
-import { Text, Grid } from '@react-three/drei'
+import { useMemo } from 'react'
+import * as THREE from 'three'
+import { Text, Grid, MeshReflectorMaterial } from '@react-three/drei'
 import Frame from './Frame'
 import Robot from './Robot'
 import Rover from './Rover'
 import Tools from './Tools'
+import { useModel } from './useModel'
 import { roomProjects, owner } from './config'
 
 const wallMat = <meshStandardMaterial color="#0e3b2b" roughness={0.95} />
@@ -10,49 +13,63 @@ const wallMat = <meshStandardMaterial color="#0e3b2b" roughness={0.95} />
 export function LightStrip({ position, length = 3, intensity = 22 }) {
   return (
     <group position={position}>
-      <mesh><boxGeometry args={[length, 0.04, 0.12]} /><meshBasicMaterial color="#fff6e8" toneMapped={false} /></mesh>
+      <mesh><boxGeometry args={[length, 0.04, 0.12]} /><meshBasicMaterial color={[1.8, 1.75, 1.6]} toneMapped={false} /></mesh>
       <pointLight intensity={intensity} distance={10} color="#ffe9cf" castShadow={false} />
     </group>
   )
 }
 
 function Bench() {
+  const { root } = useModel('bench')
   return (
     <group position={[0, 0, -2.45]}>
-      <mesh castShadow receiveShadow position={[0, 0.9, 0]}><boxGeometry args={[4.8, 0.07, 0.95]} /><meshStandardMaterial color="#dcd2b6" roughness={0.55} metalness={0.05} /></mesh>
-      {[-2.2, 2.2].flatMap((x) => [-0.4, 0.4].map((z) => (
-        <mesh key={`${x}${z}`} castShadow position={[x, 0.45, z]}><boxGeometry args={[0.06, 0.9, 0.06]} /><meshStandardMaterial color="#0e0f11" metalness={0.6} roughness={0.4} /></mesh>
-      )))}
-      <mesh position={[0, 0.3, 0]}><boxGeometry args={[4.6, 0.04, 0.8]} /><meshStandardMaterial color="#0e3b2b" /></mesh>
+      <primitive object={root} />
       <Robot position={[0.15, 0.935, -0.1]} scale={0.72} />
     </group>
   )
 }
 
 function Pegboard() {
-  const tools = [[-0.9, 0.5, 0.05, 0.5], [-0.5, 0.4, 0.12, 0.35], [0, 0.55, 0.06, 0.4], [0.5, 0.35, 0.18, 0.3], [0.9, 0.5, 0.05, 0.55]]
+  const { root } = useModel('pegboard')
   return (
     <group position={[-3.97, 1.25, 2.7]} rotation-y={Math.PI / 2} scale={[0.66, 1, 1]}>
-      <mesh receiveShadow><boxGeometry args={[2.4, 1.3, 0.04]} /><meshStandardMaterial color="#d9d2bd" roughness={0.9} /></mesh>
-      {tools.map(([x, y, w, h], i) => (
-        <mesh key={i} castShadow position={[x, y - 0.3, 0.06]}><boxGeometry args={[w, h, 0.03]} /><meshStandardMaterial color={i % 2 ? '#0f6b46' : '#8a8f88'} metalness={0.6} roughness={0.4} /></mesh>
-      ))}
+      <primitive object={root} />
     </group>
+  )
+}
+
+// warm work lamp over the bench so the arm and tools cast real shadows
+function BenchLamp() {
+  const target = useMemo(() => new THREE.Object3D(), [])
+  return (
+    <>
+      <primitive object={target} position={[0, 0.9, -2.45]} />
+      <spotLight position={[0.3, 3.25, -1.3]} target={target} angle={0.7} penumbra={0.85} intensity={22} distance={7} decay={1.6}
+        color="#fff0d8" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0003} />
+    </>
   )
 }
 
 export default function Room({ focus, onSelect, tool, onTool }) {
   return (
     <>
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[3, 5, 4]} intensity={1.1} castShadow shadow-mapSize={[1024, 1024]} />
+      <hemisphereLight args={['#fff3e0', '#22342b', 0.6]} />
+      <ambientLight intensity={0.12} />
+      <directionalLight position={[3, 6, 4]} intensity={1.25} color="#fff6ea" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}>
+        <orthographicCamera attach="shadow-camera" args={[-5.5, 5.5, 5.5, -5.5, 0.5, 20]} />
+      </directionalLight>
+      <BenchLamp />
       <LightStrip position={[-2, 3.3, -1.5]} />
       <LightStrip position={[2, 3.3, -1.5]} />
       <LightStrip position={[0, 3.3, 1.5]} />
 
-      {/* shell */}
-      <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[8, 7]} /><meshStandardMaterial color="#7d7967" roughness={0.65} metalness={0.05} /></mesh>
-      <Grid position={[0, 0.002, 0]} args={[8, 7]} cellSize={0.5} cellThickness={0.6} sectionSize={2} sectionThickness={1} cellColor="#6b6755" sectionColor="#0e3b2b" fadeDistance={14} />
+      {/* shell: sealed concrete floor with a soft sheen */}
+      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[8, 7]} />
+        <MeshReflectorMaterial blur={[500, 160]} resolution={512} mixBlur={1} mixStrength={0.9} roughness={0.85}
+          depthScale={1.1} minDepthThreshold={0.4} maxDepthThreshold={1.4} color="#76725f" metalness={0.15} mirror={0.25} />
+      </mesh>
+      <Grid position={[0, 0.003, 0]} args={[8, 7]} cellSize={0.5} cellThickness={0.6} sectionSize={2} sectionThickness={1} cellColor="#6b6755" sectionColor="#0f6b46" fadeDistance={14} />
       <mesh position={[0, 1.7, -3]} receiveShadow>{<planeGeometry args={[8, 3.4]} />}{wallMat}</mesh>
       <mesh position={[-4, 1.7, 0]} rotation-y={Math.PI / 2} receiveShadow><planeGeometry args={[7, 3.4]} />{wallMat}</mesh>
       <mesh position={[4, 1.7, 0]} rotation-y={-Math.PI / 2} receiveShadow><planeGeometry args={[7, 3.4]} />{wallMat}</mesh>

@@ -4,6 +4,7 @@ import Loading, { useAssetPreload } from './Loading'
 import Room from './Room'
 import Eng2Room from './Eng2Room'
 import CameraRig from './CameraRig'
+import Effects, { StudioEnvironment } from './Effects'
 import UI from './UI'
 import WhatsNew from './WhatsNew'
 import { projects, roomProjects, tools } from './config'
@@ -76,8 +77,10 @@ export default function App() {
             <Eng2Room focus={focus} onSelect={select} />
           </group>
           <CameraRig view={view} focus={focus} tool={tool} />
+          <StudioEnvironment />
           <SceneReady onReady={() => setSceneReady(true)} />
         </Suspense>
+        <Effects />
       </Canvas>
       <Loading progress={progress} ready={ready} />
       <div className={`fade ${fading ? 'on' : ''}`} aria-hidden="true" />
