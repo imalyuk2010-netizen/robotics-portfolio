@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react'
 import { projects, rooms } from './config'
 
-// Projects announced in the "new projects" pop-up. Change NEW and bump KEY to announce a new batch.
+// Projects announced in the "new projects" pop-up. Shown on every visit; change NEW to announce a new batch.
 const NEW = [['minibot', 'Mini Bot'], ['vex-gearbox', 'Winch Gearbox'], ['vex-launcher', 'Sniper']]
-const KEY = 'whats-new-2026-12'
 
-const seen = () => { try { return localStorage.getItem(KEY) === '1' } catch { return false } }
-const markSeen = () => { try { localStorage.setItem(KEY, '1') } catch {} }
 
 export default function WhatsNew({ ready, onOpen }) {
   const [show, setShow] = useState(false)
   useEffect(() => {
-    if (!ready || seen()) return
+    if (!ready) return
     const t = setTimeout(() => setShow(true), 900) // after the loading screen fades out
     return () => clearTimeout(t)
   }, [ready])
@@ -19,7 +16,7 @@ export default function WhatsNew({ ready, onOpen }) {
 
   const items = NEW.map(([id, label]) => ({ ...projects.find((p) => p.id === id), label })).filter((p) => p.id)
   const roomName = (id) => rooms.find((r) => r.id === (id || 'robotics'))?.name
-  const dismiss = () => { markSeen(); setShow(false) }
+  const dismiss = () => setShow(false)
   const go = (id) => { dismiss(); onOpen(id) }
 
   return (
