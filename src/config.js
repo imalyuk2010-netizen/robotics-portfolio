@@ -523,7 +523,6 @@ projects.push({
     ['/projects/minibot/minibot-code-01.jpg', 'Our Arduino code (Nov 8; Jack led the coding): it reads the right and left wheel signals from the receiver and turns each one into a forward, reverse or stop throttle value', 'photo'],
     ['/projects/minibot/minibot-motor-test.mp4', 'Video, Nov 12: testing a gearbox and motor on the bench with the controller', 'video'],
     ['/projects/minibot/minibot-joystick.mp4', 'Video: zeroing the controller joysticks', 'video'],
-    ['/projects/minibot/minibot-test-1215.mp4', 'Video, Dec 15: testing the assembled mini bot on the bench', 'video'],
     ['/projects/minibot/minibot-drive.mp4', 'Video, Dec 15: the mini bot driving across the shop floor', 'video'],
   ],
   tags: ['Team project', 'Laser cutting', '3D printing', 'Onshape', 'Illustrator'],
