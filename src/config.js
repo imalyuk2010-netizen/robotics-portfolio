@@ -411,9 +411,16 @@ projects.push(
     ],
   },
   {
-    id: 'levers', plaque: 'Levers', room: 'eng2', wall: 'back', slot: 2, title: 'Simple Machines: Levers', date: 'Sep 2', image: null, ...brief,
+    id: 'levers', plaque: 'Levers', room: 'eng2', wall: 'back', slot: 2, title: 'Simple Machines: Levers', date: 'Sep 2', image: '/projects/levers.jpg', ...brief,
+    galleryTitle: '2nd class lever: sketch, build & notes',
+    gallery: [
+      ['/projects/levers/lever-sketch.jpg', 'Notebook sketch of the 2nd class lever', 'photo'],
+      ['/projects/levers/lever-build-01.jpg', 'The 2nd class lever built from VEX parts', 'photo'],
+      ['/projects/levers/lever-build-02.jpg', 'Another view of the 2nd class lever build', 'photo'],
+      ['/projects/levers/lever-notes.jpg', 'Notes on the 2nd class lever, with diagrams and mechanical advantage values', 'photo'],
+    ],
     tags: ['Levers', 'Mechanical advantage', 'VEX'],
-    text: 'Design a device and investigate the mechanical advantage of all three lever classes, first by feel and then with measurements.',
+    text: 'Design a device and investigate the mechanical advantage of all three lever classes, first by feel and then with measurements. I worked on it with Jameson and Aled.',
     process: [
       ['Research & sketch', 'Research the three classes of levers, then sketch each one in the notebook, close to real VEX hardware.'],
       ['Build', 'In a group of two or three, build one design for each lever class.'],
