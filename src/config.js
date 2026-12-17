@@ -420,7 +420,7 @@ projects.push(
       ['/projects/levers/lever-notes.jpg', 'Notes on the 2nd class lever, with diagrams and mechanical advantage values', 'photo'],
     ],
     tags: ['Levers', 'Mechanical advantage', 'VEX'],
-    text: 'Design a device and investigate the mechanical advantage of all three lever classes, first by feel and then with measurements. I worked on it with Jameson and Aled.',
+    text: 'Design a device and investigate the mechanical advantage of all three lever classes, first by feel and then with measurements. I worked on it with Jameson and Alex.',
     process: [
       ['Research & sketch', 'Research the three classes of levers, then sketch each one in the notebook, close to real VEX hardware.'],
       ['Build', 'In a group of two or three, build one design for each lever class.'],
