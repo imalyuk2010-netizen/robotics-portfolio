@@ -394,7 +394,12 @@ projects.push(
     text: 'The first assignment of Engineering 2: a Rube Goldberg machine, documented on video.',
   },
   {
-    id: 'vex-part', plaque: 'VEX Part', room: 'eng2', wall: 'back', slot: 1, title: 'Sketch, CAD & Print a VEX Part', date: 'Aug 21', image: null, ...brief,
+    id: 'vex-part', plaque: 'VEX Part', room: 'eng2', wall: 'back', slot: 1, title: 'Sketch, CAD & Print a VEX Part', date: 'Aug 21', image: '/projects/vex-part.jpg', ...brief,
+    galleryTitle: 'Sketch & print',
+    gallery: [
+      ['/projects/vex-part/vex-part-sketch.jpg', 'Notebook sketch: top, front and side views of the part', 'photo'],
+      ['/projects/vex-part/vex-part-print.jpg', 'The finished 3D print', 'photo'],
+    ],
     tags: ['Sketching', 'CAD', '3D printing'],
     text: 'Pick a part from the VEX hardware containers, then take it from a notebook sketch to a CAD model to a finished 3D print.',
     process: [
