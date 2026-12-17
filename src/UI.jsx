@@ -1,10 +1,10 @@
-import { owner, rooms, roomProjects, tools } from './config'
+import { owner, rooms, roomProjects, tools, signs, sketchGroups } from './config'
 
 const NAV = { robotics: [['overview', 'Studio'], ['gallery', 'Work'], ['bench', 'Bench'], ['about', 'About']],
   eng2: [['overview', 'Room'], ['gallery', 'Work'], ['bench', 'Desk'], ['about', 'About']] }
-const HINT = { robotics: 'click a frame or a tool on the bench', eng2: 'click a frame to open it' }
+const HINT = { robotics: 'click a frame, a tool on the bench or the name sign', eng2: 'click a frame, the drafting table or the whiteboard' }
 
-export default function UI({ view, focus, tool, room, switchRoom, goto, close, step }) {
+export default function UI({ view, focus, tool, info, room, switchRoom, goto, close, step, openProject }) {
   const list = tool ? tools : roomProjects(room)
   const p = list.find((q) => q.id === (tool || focus))
   const i = p ? list.indexOf(p) : 0
@@ -20,7 +20,38 @@ export default function UI({ view, focus, tool, room, switchRoom, goto, close, s
         <a href={`mailto:${owner.email}`}>Get in touch ↗</a>
       </header>
 
-      {p ? (
+      {info === 'sketches' ? (
+        <aside className="panel" key="sketches">
+          <span className="idx">SKETCHBOOK</span>
+          <h2>All my sketches</h2>
+          {sketchGroups().map(({ p: q, items }) => (
+            <section className="gallery" key={q.id} aria-label={`Sketches from ${q.title.trim()}`}>
+              <h3><button className="link" onClick={() => openProject(q.id)}>{q.title.trim()} →</button> <small>{q.date}</small></h3>
+              <div>
+                {items.map(([src, cap]) => (
+                  <figure key={src} className="photo">
+                    <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={cap} loading="lazy" /></a>
+                    <figcaption>{cap}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))}
+          <div className="row sticky">
+            <button className="ghost" onClick={close}>Close ✕</button>
+          </div>
+        </aside>
+      ) : info ? (
+        <aside className="panel sign" key={info}>
+          <span className="idx">{signs[info].kicker}</span>
+          <h2>{signs[info].title}</h2>
+          <p className="sub">{signs[info].subtitle}</p>
+          <p className="big">{signs[info].text}</p>
+          <div className="row sticky">
+            <button className="ghost" onClick={close}>Close ✕</button>
+          </div>
+        </aside>
+      ) : p ? (
         <aside className="panel" key={p.id}>
           <span className="idx">{tool ? 'TOOL' : 'PROJECT'}{p.date ? ` — ${p.date}` : ''}</span>
           <h2>{(p.title || p.name).trim()}</h2>
@@ -66,7 +97,7 @@ export default function UI({ view, focus, tool, room, switchRoom, goto, close, s
 
       <nav>
         {NAV[room].map(([k, label]) => (
-          <button key={k} className={!focus && !tool && view === k ? 'on' : ''} onClick={() => goto(k)}>{label}</button>
+          <button key={k} className={!focus && !tool && !info && view === k ? 'on' : ''} onClick={() => goto(k)}>{label}</button>
         ))}
       </nav>
     </div>

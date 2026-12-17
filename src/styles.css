@@ -95,3 +95,9 @@ header a:hover { border-color: var(--accent); color: var(--accent); }
 .whatsnew .wn-close { position: absolute; top: 10px; right: 10px; padding: 6px 10px; color: var(--mute); }
 .whatsnew .wn-close:hover { color: var(--ink); }
 @media (max-width: 640px) { .whatsnew { top: auto; bottom: 84px; right: 16px; } }
+
+/* sign panel (enlarged sign text) and the sketchbook panel */
+.panel.sign .sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: -4px 0 14px; }
+.panel.sign .big { font-size: 18px; line-height: 1.7; color: #e3e6e0; }
+.panel .gallery h3 .link { all: unset; cursor: pointer; color: inherit; border-bottom: 1px solid #ffffff33; }
+.panel .gallery h3 .link:hover { color: var(--accent); border-color: var(--accent); }

@@ -29,7 +29,7 @@ function VideoPlane({ src }) {
 export default function Frame({ project, index, active, dim, onSelect, frameColor = '#e9e2cf', ink = '#efe8d6', dateColor = '#d4ad55' }) {
   const [hover, setHover] = useState(false)
   useCursor(hover && !active)
-  const { pos, rotY } = useMemo(() => placeProject(project), [project])
+  const { pos, rotY, scale: wallScale } = useMemo(() => placeProject(project), [project])
   const placeholder = useMemo(() => makePlaceholder(project.title.trim(), index), [project, index])
   const [tex, setTex] = useState(placeholder)
 
@@ -40,7 +40,7 @@ export default function Frame({ project, index, active, dim, onSelect, frameColo
     })
   }, [project.image])
 
-  const s = hover && !active ? 1.04 : 1
+  const s = (hover && !active ? 1.04 : 1) * wallScale
   return (
     <group position={pos} rotation-y={rotY} scale={s}
       onPointerOver={(e) => { e.stopPropagation(); setHover(true) }}

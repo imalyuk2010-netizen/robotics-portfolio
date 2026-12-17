@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { projects, tools } from './config'
 import { BENCH_TOP, BENCH_Z } from './Tools'
-import { VIEWS, placeProject } from './layout'
+import { VIEWS, SPOTS, placeProject } from './layout'
 
 // Slide camera + target sideways so the focused item appears centred in the space right of the info panel.
 const PANEL_PX = 470
@@ -17,7 +17,7 @@ function clearPanel(cam, tgt, rx, rz, state) {
   tgt.x -= rx * shift; tgt.z -= rz * shift
 }
 
-export default function CameraRig({ view, focus, tool }) {
+export default function CameraRig({ view, focus, tool, info }) {
   const look = useRef(new THREE.Vector3(0, 1.4, -2))
   const target = useRef(new THREE.Vector3())
   const camT = useRef(new THREE.Vector3())
@@ -33,11 +33,19 @@ export default function CameraRig({ view, focus, tool }) {
       if (state.camera.aspect < 1) { camT.current.y -= 0.25; target.current.y -= 0.25 }
       else clearPanel(camT.current, target.current, 1, 0, state)
       cam = camT.current; lk = target.current; par = 0.15
+    } else if (info) {
+      const sp = SPOTS[info]
+      const n = new THREE.Vector3(...sp.normal).normalize()
+      target.current.set(...sp.pos)
+      camT.current.copy(target.current).addScaledVector(n, sp.dist)
+      if (state.camera.aspect < 1) { camT.current.y -= 0.6; target.current.y -= 0.6 }
+      else clearPanel(camT.current, target.current, n.z, -n.x, state)
+      cam = camT.current; lk = target.current; par = 0.15
     } else if (focus) {
       const p = projects.find((q) => q.id === focus)
-      const { pos, normal } = placeProject(p)
-      const fitDist = 1.05 / (Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect)
-      camT.current.copy(pos).addScaledVector(normal, Math.max(2.3, fitDist))
+      const { pos, normal, scale } = placeProject(p)
+      const fitDist = 1.05 * scale / (Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect)
+      camT.current.copy(pos).addScaledVector(normal, Math.max(1.7, fitDist))
       target.current.copy(pos)
       if (state.camera.aspect < 1) { camT.current.y -= 1.0; target.current.y -= 1.0 } // keep frame above the mobile panel
       else clearPanel(camT.current, target.current, normal.z, -normal.x, state) // keep frame clear of the left panel
@@ -45,11 +53,11 @@ export default function CameraRig({ view, focus, tool }) {
     } else {
       const v = VIEWS[view]
       camT.current.set(...v.cam); target.current.set(...v.look)
-      if (view === 'overview' && state.camera.aspect >= 1) { // pull back far enough that the last frame on each side wall is on screen
+      if (view === 'overview' && state.camera.aspect >= 1) { // pull back far enough that the signs on the left wall stay on screen
         const tanH = Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect
-        camT.current.z = Math.min(9, Math.max(v.cam[2], 2.75 + 3.95 / tanH))
+        camT.current.z = Math.min(9, Math.max(v.cam[2], 1.9 + 4.0 / tanH))
       }
-      if (view === 'gallery') { // fit all five back-wall frames and their labels
+      if (view === 'gallery') { // fit every back-wall frame and its label
         const tanH = Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * state.camera.aspect
         camT.current.z = Math.min(5, Math.max(v.cam[2], -2.93 + 4.0 / tanH))
       }

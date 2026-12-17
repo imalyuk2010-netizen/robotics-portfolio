@@ -1,11 +1,11 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { createPortal } from '@react-three/fiber'
-import { Text, Grid } from '@react-three/drei'
+import { Text, Grid, useCursor } from '@react-three/drei'
 import Frame from './Frame'
 import { LightStrip } from './Room'
 import { useModel } from './useModel'
-import { roomProjects } from './config'
+import { roomProjects, signs } from './config'
 
 // Light variant of the studio palette: cream walls, racing-green floor and trim, brass accents.
 // The furniture is modelled in Blender (blender/build_models.py); paper, screens and board text stay here.
@@ -41,15 +41,30 @@ function useBlueprint() {
   }, [])
 }
 
-function DraftingTable() {
+// Hover/click handlers for the clickable furniture (drafting table, whiteboard).
+export function useClickable(onOpen) {
+  const [hover, setHover] = useState(false)
+  useCursor(hover)
+  return [hover, {
+    onPointerOver: (e) => { e.stopPropagation(); setHover(true) },
+    onPointerOut: () => setHover(false),
+    onClick: (e) => { e.stopPropagation(); setHover(false); onOpen() },
+  }]
+}
+
+function DraftingTable({ onOpen }) {
   const paper = useBlueprint()
   const { root, nodes } = useModel('drafting_table')
   useMemo(() => { nodes.board.rotation.x = BOARD_TILT }, [nodes])
+  const [hover, handlers] = useClickable(onOpen)
   return (
-    <group position={[0, 0, -2.2]}>
+    <group position={[0, 0, -2.2]} {...handlers}>
       <primitive object={root} />
       <group position={[0, 1.0, 0]} rotation-x={BOARD_TILT}>
-        <mesh position={[0, 0.0215, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[1.5, 1.0]} /><meshStandardMaterial map={paper} roughness={0.9} /></mesh>
+        <mesh position={[0, 0.0215, 0]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[1.5, 1.0]} /><meshStandardMaterial map={paper} roughness={0.9} emissive={C.brass} emissiveIntensity={hover ? 0.25 : 0} /></mesh>
+        <Text font="/fonts/mono.woff" position={[0, 0.03, 0.47]} rotation-x={-Math.PI / 2} fontSize={0.045} color={C.green} anchorX="center" anchorY="middle" letterSpacing={0.12}>
+          {hover ? 'CLICK TO SEE ALL MY SKETCHES' : 'SKETCHES'}
+        </Text>
       </group>
       {/* the architect's lamp actually lights the drawing */}
       {createPortal(<pointLight color="#ffd9a0" intensity={0.8} distance={2.2} decay={1.8} />, nodes.lamp_bulb)}
@@ -83,21 +98,24 @@ function PartsShelf() {
   )
 }
 
-function Whiteboard() {
+function Whiteboard({ onOpen }) {
   const { root } = useModel('whiteboard')
+  const [hover, handlers] = useClickable(onOpen)
+  const b = signs['about-eng2']
   return (
-    <group position={[-3.96, 1.85, 0.4]} rotation-y={Math.PI / 2}>
+    <group position={[-3.96, 1.85, 0.4]} rotation-y={Math.PI / 2} scale={hover ? 1.02 : 1} {...handlers}>
       <primitive object={root} />
-      <Text font="/fonts/display.woff" position={[0, 0.42, 0.015]} fontSize={0.34} color={C.green} anchorX="center" anchorY="middle">ENGINEERING 2</Text>
-      <Text font="/fonts/mono.woff" position={[0, 0.1, 0.015]} fontSize={0.09} color={C.brass} anchorX="center" letterSpacing={0.2}>ENGINEERTECH II</Text>
+      <Text font="/fonts/display.woff" position={[0, 0.42, 0.015]} fontSize={0.34} color={C.green} anchorX="center" anchorY="middle">{b.title.toUpperCase()}</Text>
+      <Text font="/fonts/mono.woff" position={[0, 0.1, 0.015]} fontSize={0.09} color={C.brass} anchorX="center" letterSpacing={0.2}>{b.subtitle.toUpperCase()}</Text>
       <Text font="/fonts/mono.woff" position={[0, -0.28, 0.015]} fontSize={0.07} color="#3e5a4d" anchorX="center" maxWidth={2.5} textAlign="center" lineHeight={1.55}>
-        Simple machines investigated with VEX hardware: sketch it, build it, CAD it, then test its mechanical advantage.
+        {b.text}
       </Text>
+      <Text font="/fonts/mono.woff" position={[0, -0.62, 0.015]} fontSize={0.05} color={hover ? C.brass : '#8a9a90'} anchorX="center" letterSpacing={0.14}>CLICK TO READ</Text>
     </group>
   )
 }
 
-export default function Eng2Room({ focus, onSelect }) {
+export default function Eng2Room({ focus, onSelect, onInfo }) {
   return (
     <>
       <hemisphereLight args={['#fff6e8', '#1d3a2d', 0.55]} />
@@ -125,10 +143,10 @@ export default function Eng2Room({ focus, onSelect }) {
         </group>
       ))}
 
-      <DraftingTable />
+      <DraftingTable onOpen={() => onInfo('sketches')} />
       <SideDesk />
       <PartsShelf />
-      <Whiteboard />
+      <Whiteboard onOpen={() => onInfo('about-eng2')} />
 
       {roomProjects('eng2').map((p, i) => (
         <Frame key={p.id} project={p} index={i} active={focus === p.id} dim={focus && focus !== p.id} onSelect={onSelect}

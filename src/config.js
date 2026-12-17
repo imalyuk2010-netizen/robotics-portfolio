@@ -16,7 +16,8 @@ export const rooms = [
   { id: 'eng2', name: 'Engineering 2' },
 ]
 
-// Projects in chronological order (oldest first). wall: 'back' (slots 0-4, left→right) then 'right' (slots 0-2, back→front).
+// Projects in chronological order (oldest first). Each room hangs its frames on the back wall in this order
+// (rows of five, left→right, top row first; see layout.js). The old `wall`/`slot` fields are no longer used.
 // `process` quotes are taken directly from my weekly reports ('…' marks a skipped passage).
 export const projects = [
   {
@@ -627,6 +628,18 @@ projects.push(
 )
 
 export const roomProjects = (room) => projects.filter((p) => (p.room || 'robotics') === room)
+
+// Text on the clickable signs (the name sign in Robotics 1, the whiteboard in Engineering 2).
+export const signs = {
+  'about-robotics': { kicker: 'ABOUT', title: owner.name, subtitle: owner.title, text: owner.about },
+  'about-eng2': { kicker: 'ABOUT', title: 'Engineering 2', subtitle: 'EngineerTech II',
+    text: 'Simple machines investigated with VEX hardware: sketch it, build it, CAD it, then test its mechanical advantage.' },
+}
+
+// Every sketch in the portfolio (gallery images with "sketch" in the file name or caption), grouped by project.
+export const sketchGroups = () => projects
+  .map((p) => ({ p, items: (p.gallery || []).filter(([src, cap, kind]) => kind !== 'video' && /sketch/i.test(`${src} ${cap}`)) }))
+  .filter((g) => g.items.length)
 
 // Tools on the workbench. x/z are positions on the bench (x: -2.1…2.1 left→right, z: -0.3 back … 0.3 front).
 export const tools = [

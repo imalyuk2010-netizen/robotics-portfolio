@@ -7,6 +7,7 @@ import Rover from './Rover'
 import Tools from './Tools'
 import { useModel } from './useModel'
 import { roomProjects, owner } from './config'
+import { useClickable } from './Eng2Room'
 
 const wallMat = <meshStandardMaterial color="#0e3b2b" roughness={0.95} />
 
@@ -50,7 +51,8 @@ function BenchLamp() {
   )
 }
 
-export default function Room({ focus, onSelect, tool, onTool }) {
+export default function Room({ focus, onSelect, tool, onTool, onInfo }) {
+  const [signHover, signHandlers] = useClickable(() => onInfo('about-robotics'))
   return (
     <>
       <hemisphereLight args={['#fff3e0', '#22342b', 0.6]} />
@@ -83,10 +85,13 @@ export default function Room({ focus, onSelect, tool, onTool }) {
       <Rover />
 
       {/* name sign on left wall */}
-      <group position={[-3.96, 2.2, 0.4]} rotation-y={Math.PI / 2}>
+      <group position={[-3.96, 2.2, 0.4]} rotation-y={Math.PI / 2} scale={signHover ? 1.03 : 1} {...signHandlers}>
+        {/* invisible hit area so the whole sign is clickable, not just the letters */}
+        <mesh position={[0, -0.45, 0.01]}><planeGeometry args={[2.9, 1.6]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>
         <Text font="/fonts/display.woff" fontSize={0.42} color="#d4ad55" anchorX="center" anchorY="middle" letterSpacing={0.02} fontWeight={700}>{owner.name.toUpperCase()}</Text>
         <Text font="/fonts/mono.woff" position={[0, -0.38, 0]} fontSize={0.12} color="#efe8d6" anchorX="center" letterSpacing={0.18}>{owner.title.toUpperCase()}</Text>
         <Text font="/fonts/mono.woff" position={[0, -0.78, 0]} fontSize={0.075} color="#b9c9bd" anchorX="center" maxWidth={2.6} textAlign="center" lineHeight={1.5}>{owner.about}</Text>
+        <Text font="/fonts/mono.woff" position={[0, -1.16, 0]} fontSize={0.05} color={signHover ? '#d4ad55' : '#7f9a8a'} anchorX="center" letterSpacing={0.14}>CLICK TO READ</Text>
       </group>
 
       {roomProjects('robotics').map((p, i) => (

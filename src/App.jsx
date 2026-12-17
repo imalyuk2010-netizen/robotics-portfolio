@@ -23,12 +23,14 @@ export default function App() {
   const [focus, setFocus] = useState(null) // project id
 
   const [tool, setTool] = useState(null) // tool id
+  const [info, setInfo] = useState(null) // 'sketches' | 'about-robotics' | 'about-eng2'
   const [room, setRoom] = useState('robotics')
   const [fading, setFading] = useState(false)
 
-  const select = (id) => { setTool(null); setFocus(id) }
-  const pickTool = (id) => { setFocus(null); setTool(id) }
-  const close = () => { setFocus(null); setTool(null) }
+  const select = (id) => { setTool(null); setInfo(null); setFocus(id) }
+  const pickTool = (id) => { setFocus(null); setInfo(null); setTool(id) }
+  const openInfo = (id) => { setFocus(null); setTool(null); setInfo(id) }
+  const close = () => { setFocus(null); setTool(null); setInfo(null) }
   const step = (d) => {
     const list = tool ? tools : roomProjects(room)
     const cur = tool || focus
@@ -44,7 +46,7 @@ export default function App() {
     setTimeout(() => { setRoom(r); setView('overview') }, 450)
     setTimeout(() => setFading(false), 750)
   }
-  const open = tool || focus
+  const open = tool || focus || info
   // jump straight to a project, switching rooms first if it lives in the other one
   const openProject = (id) => {
     const r = projects.find((p) => p.id === id)?.room || 'robotics'
@@ -56,8 +58,8 @@ export default function App() {
   useEffect(() => {
     const k = (e) => {
       if (e.key === 'Escape') close()
-      if (open && e.key === 'ArrowRight') step(1)
-      if (open && e.key === 'ArrowLeft') step(-1)
+      if ((tool || focus) && e.key === 'ArrowRight') step(1)
+      if ((tool || focus) && e.key === 'ArrowLeft') step(-1)
     }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
@@ -71,12 +73,12 @@ export default function App() {
         <Suspense fallback={null}>
           {/* both rooms stay mounted (so switching is instant); the inactive one is hidden and parked out of reach of clicks */}
           <group visible={room === 'robotics'} position-y={room === 'robotics' ? 0 : -200}>
-            <Room focus={focus} onSelect={select} tool={tool} onTool={pickTool} />
+            <Room focus={focus} onSelect={select} tool={tool} onTool={pickTool} onInfo={openInfo} />
           </group>
           <group visible={room === 'eng2'} position-y={room === 'eng2' ? 0 : -200}>
-            <Eng2Room focus={focus} onSelect={select} />
+            <Eng2Room focus={focus} onSelect={select} onInfo={openInfo} />
           </group>
-          <CameraRig view={view} focus={focus} tool={tool} />
+          <CameraRig view={view} focus={focus} tool={tool} info={info} />
           <StudioEnvironment />
           <SceneReady onReady={() => setSceneReady(true)} />
         </Suspense>
@@ -85,7 +87,7 @@ export default function App() {
       <Loading progress={progress} ready={ready} />
       <div className={`fade ${fading ? 'on' : ''}`} aria-hidden="true" />
       <WhatsNew ready={ready} hidden={!!open || fading} onOpen={openProject} />
-      <UI view={view} focus={focus} tool={tool} room={room} switchRoom={switchRoom} goto={goto} close={close} step={step} />
+      <UI view={view} focus={focus} tool={tool} info={info} room={room} switchRoom={switchRoom} goto={goto} close={close} step={step} openProject={openProject} />
     </>
   )
 }
