@@ -385,9 +385,13 @@ export const projects = [
 const brief = { processTitle: 'Process', processNote: 'from the assignment brief' }
 projects.push(
   {
-    id: 'rube', plaque: 'Rube Goldberg', room: 'eng2', wall: 'back', slot: 0, title: 'Rube Goldberg Machine', date: 'Aug 14', image: null,
+    id: 'rube', plaque: 'Rube Goldberg', room: 'eng2', wall: 'back', slot: 0, title: 'Rube Goldberg Machine', date: 'Aug 14', image: '/projects/rube.jpg', video: '/projects/rube-wall.mp4',
+    galleryTitle: 'Video',
+    gallery: [
+      ['/projects/rube/rube-run.mp4', 'Video: running the Rube Goldberg machine', 'video'],
+    ],
     tags: ['Rube Goldberg', 'Chain reaction', 'Video'],
-    text: 'The first assignment of Engineering 2: a Rube Goldberg machine, documented on video. The footage is going into this frame.',
+    text: 'The first assignment of Engineering 2: a Rube Goldberg machine, documented on video.',
   },
   {
     id: 'vex-part', plaque: 'VEX Part', room: 'eng2', wall: 'back', slot: 1, title: 'Sketch, CAD & Print a VEX Part', date: 'Aug 21', image: null, ...brief,
@@ -544,7 +548,7 @@ projects.push({
 projects.push(
   {
     id: 'vex-gearbox', plaque: 'VEX Gearbox', room: 'eng2', wall: 'right', slot: 2, title: 'VEX Winch Gearbox (9:1)', date: 'Dec', image: '/projects/winch.jpg',
-    galleryTitle: 'Sketches, CAD & build photos',
+    galleryTitle: 'Sketches, CAD, build photos & demo video',
     gallery: [
       ['/projects/winch/winch-sketch-01.jpg', 'Concept sketch: the gear train inside the gearbox frame, with the spool outside the plate lifting the weight', 'photo'],
       ['/projects/winch/winch-sketch-02.jpg', 'Concept sketch: a small gear driving the larger gears down to the output shaft, with the weight hanging from the string', 'photo'],
@@ -558,6 +562,7 @@ projects.push(
       ['/projects/winch/winch-04.jpg', 'Low view of the mounting plate and the motor', 'photo'],
       ['/projects/winch/winch-05.jpg', 'Angled view of the gear train and the spool', 'photo'],
       ['/projects/winch/winch-06.jpg', 'From the motor end, looking down the gear train to the spool', 'photo'],
+      ['/projects/winch/winch-demo.mp4', 'Video, Dec 1: pressing the bumper switch runs the 393 motor from the bench power supply, turning the gearbox and the winch spool, then a look at the breadboard wiring', 'video'],
     ],
     tags: ['VEX', 'Onshape', 'Gear ratios', 'Winch'],
     text: 'A two-stage VEX winch gearbox modelled in Onshape from official VEX library parts. Two 12-tooth to 36-tooth stages give a 9:1 reduction to the spool shaft, with a VEX 393 motor mounted on the steel plate.',
