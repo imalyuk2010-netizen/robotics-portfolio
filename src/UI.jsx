@@ -1,8 +1,28 @@
 import { owner, rooms, roomProjects, tools, signs, sketchGroups } from './config'
 
 const NAV = { robotics: [['overview', 'Studio'], ['gallery', 'Work'], ['bench', 'Bench'], ['about', 'About']],
-  eng2: [['overview', 'Room'], ['gallery', 'Work'], ['bench', 'Desk'], ['about', 'About']] }
-const HINT = { robotics: 'click a frame, a tool on the bench or the name sign', eng2: 'click a frame, the drafting table or the whiteboard' }
+  eng2: [['overview', 'Room'], ['gallery', 'Work'], ['bench', 'Desk'], ['about', 'About']],
+  design: [['overview', 'Room'], ['gallery', 'Work'], ['bench', 'Table'], ['about', 'About']] }
+const HINT = { robotics: 'click a frame, a tool on the bench or the name sign', eng2: 'click a frame, the drafting table or the whiteboard',
+  design: 'click a frame, a model on the table or the sign' }
+
+// The numbered write-up shown under a project (and under a sign that has one).
+function Process({ p }) {
+  if (!p.process) return null
+  return (
+    <section className="process" aria-label={p.processTitle || 'Design process'}>
+      <h3>{p.processTitle || 'Design process'} <small>{p.processNote || 'in my own words, from my weekly reports'}</small></h3>
+      <ol>
+        {p.process.map(([label, quote], n) => (
+          <li key={n}>
+            <span className="step">{label}</span>
+            <blockquote>{quote}</blockquote>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
 
 export default function UI({ view, focus, tool, info, room, switchRoom, goto, close, step, openProject }) {
   const list = tool ? tools : roomProjects(room)
@@ -47,6 +67,7 @@ export default function UI({ view, focus, tool, info, room, switchRoom, goto, cl
           <h2>{signs[info].title}</h2>
           <p className="sub">{signs[info].subtitle}</p>
           <p className="big">{signs[info].text}</p>
+          <Process p={signs[info]} />
           <div className="row sticky">
             <button className="ghost" onClick={close}>Close ✕</button>
           </div>
@@ -72,19 +93,7 @@ export default function UI({ view, focus, tool, info, room, switchRoom, goto, cl
               </div>
             </section>
           )}
-          {p.process && (
-            <section className="process" aria-label={p.processTitle || 'Design process'}>
-              <h3>{p.processTitle || 'Design process'} <small>{p.processNote || 'in my own words, from my weekly reports'}</small></h3>
-              <ol>
-                {p.process.map(([label, quote], n) => (
-                  <li key={n}>
-                    <span className="step">{label}</span>
-                    <blockquote>{quote}</blockquote>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+          <Process p={p} />
           <div className="row sticky">
             <button onClick={() => step(-1)}>← Prev</button>
             <button onClick={() => step(1)}>Next →</button>

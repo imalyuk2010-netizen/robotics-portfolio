@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import Loading, { useAssetPreload } from './Loading'
 import Room from './Room'
 import Eng2Room from './Eng2Room'
+import DesignRoom from './DesignRoom'
 import CameraRig from './CameraRig'
 import Effects, { StudioEnvironment } from './Effects'
 import UI from './UI'
@@ -23,7 +24,7 @@ export default function App() {
   const [focus, setFocus] = useState(null) // project id
 
   const [tool, setTool] = useState(null) // tool id
-  const [info, setInfo] = useState(null) // 'sketches' | 'about-robotics' | 'about-eng2'
+  const [info, setInfo] = useState(null) // 'sketches' | 'about-robotics' | 'about-eng2' | 'about-design'
   const [room, setRoom] = useState('robotics')
   const [fading, setFading] = useState(false)
 
@@ -47,7 +48,7 @@ export default function App() {
     setTimeout(() => setFading(false), 750)
   }
   const open = tool || focus || info
-  // jump straight to a project, switching rooms first if it lives in the other one
+  // jump straight to a project, switching rooms first if it lives in another one
   const openProject = (id) => {
     const r = projects.find((p) => p.id === id)?.room || 'robotics'
     if (r === room) return select(id)
@@ -71,12 +72,15 @@ export default function App() {
         <color attach="background" args={['#06140f']} />
         <fog attach="fog" args={['#06140f', 10, 24]} />
         <Suspense fallback={null}>
-          {/* both rooms stay mounted (so switching is instant); the inactive one is hidden and parked out of reach of clicks */}
+          {/* all rooms stay mounted (so switching is instant); the inactive ones are hidden and parked out of reach of clicks */}
           <group visible={room === 'robotics'} position-y={room === 'robotics' ? 0 : -200}>
             <Room focus={focus} onSelect={select} tool={tool} onTool={pickTool} onInfo={openInfo} />
           </group>
           <group visible={room === 'eng2'} position-y={room === 'eng2' ? 0 : -200}>
             <Eng2Room focus={focus} onSelect={select} onInfo={openInfo} />
+          </group>
+          <group visible={room === 'design'} position-y={room === 'design' ? 0 : -200}>
+            <DesignRoom focus={focus} onSelect={select} onInfo={openInfo} live={room === 'design'} />
           </group>
           <CameraRig view={view} focus={focus} tool={tool} info={info} />
           <StudioEnvironment />
@@ -86,7 +90,7 @@ export default function App() {
       </Canvas>
       <Loading progress={progress} ready={ready} />
       <div className={`fade ${fading ? 'on' : ''}`} aria-hidden="true" />
-      <WhatsNew ready={ready} hidden={!!open || fading} onOpen={openProject} />
+      <WhatsNew ready={ready} hidden={!!open || fading} onOpen={openProject} onRoom={switchRoom} room={room} />
       <UI view={view} focus={focus} tool={tool} info={info} room={room} switchRoom={switchRoom} goto={goto} close={close} step={step} openProject={openProject} />
     </>
   )

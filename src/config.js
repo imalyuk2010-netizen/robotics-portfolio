@@ -2,6 +2,8 @@
 // Drop your photos into /public/projects and set `image: '/projects/yourfile.jpg'`.
 // Until then, each frame shows a generated blueprint placeholder.
 
+import { designProjects, designSign } from './designProjects'
+
 export const owner = {
   name: 'Illia Maliuk',
   title: 'STEM Portfolio',
@@ -14,6 +16,7 @@ export const owner = {
 export const rooms = [
   { id: 'robotics', name: 'Robotics 1' },
   { id: 'eng2', name: 'Engineering 2' },
+  { id: 'design', name: 'Design & Prototyping' },
 ]
 
 // Projects in chronological order (oldest first). Each room hangs its frames on the back wall in this order
@@ -627,6 +630,9 @@ projects.push(
   },
 )
 
+// Design & Prototyping (freshman year) lives in its own file, designProjects.js.
+projects.push(...designProjects)
+
 export const roomProjects = (room) => projects.filter((p) => (p.room || 'robotics') === room)
 
 // Text on the clickable signs (the name sign in Robotics 1, the whiteboard in Engineering 2).
@@ -634,6 +640,7 @@ export const signs = {
   'about-robotics': { kicker: 'ABOUT', title: owner.name, subtitle: owner.title, text: owner.about },
   'about-eng2': { kicker: 'ABOUT', title: 'Engineering 2', subtitle: 'EngineerTech II',
     text: 'Simple machines investigated with VEX hardware: sketch it, build it, CAD it, then test its mechanical advantage.' },
+  'about-design': designSign,
 }
 
 // Every sketch in the portfolio (gallery images with "sketch" in the file name or caption), grouped by project.

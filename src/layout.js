@@ -44,6 +44,7 @@ export const VIEWS = {
 // Clickable signs and the drafting table: where the camera goes when one is opened.
 export const SPOTS = {
   'about-robotics': { pos: [-3.96, 1.9, 0.4], normal: [1, 0, 0], dist: 3.4 },
+  'about-design': { pos: [-3.96, 1.85, 0.4], normal: [1, 0, 0], dist: 3.4 },
   'about-eng2': { pos: [-3.96, 1.85, 0.4], normal: [1, 0, 0], dist: 3.4 },
   sketches: { pos: [0, 1.1, -2.2], normal: [0, 0.75, 0.66], dist: 2.1 },
 }
