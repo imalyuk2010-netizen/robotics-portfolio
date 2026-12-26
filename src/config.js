@@ -14,9 +14,9 @@ export const owner = {
 
 // Rooms you can walk between. Projects without a `room` belong to 'robotics'.
 export const rooms = [
+  { id: 'design', name: 'Design & Prototyping' },
   { id: 'robotics', name: 'Robotics 1' },
   { id: 'eng2', name: 'Engineering 2' },
-  { id: 'design', name: 'Design & Prototyping' },
 ]
 
 // Projects in chronological order (oldest first). Each room hangs its frames on the back wall in this order
