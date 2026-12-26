@@ -36,7 +36,7 @@ function usePly(sheets) {
 
 // What stands on the table, in the same order as the frames above it.
 const MODELS = [
-  ['dp-stamp', Stamp, -1.95, 'STAMP'], ['dp-fish', Fish, -1.32, 'FISH'], ['dp-puzzle', PuzzleBox, -0.68, 'PUZZLE BOX'], ['dp-miami', Miami, 0, 'MIAMI'],
+  ['dp-stamp', Stamp, -1.95, 'STAMP'], ['dp-fish', Fish, -1.32, 'FISH'], ['dp-puzzle', PuzzleBox, -0.68, 'PUZZLE BOX'], ['dp-miami', Miami, 0, 'LASER CUT WOOD'],
   ['dp-cup', RotaryCup, 0.65, 'CUP'], ['dp-house', DreamHouse, 1.33, 'DREAM HOUSE'], ['dp-omnishelf', OmniShelf, 1.98, 'OMNISHELF'],
 ]
 
